@@ -258,7 +258,7 @@ def table_md(runs, arms, task):
         cells = []
         for b in present:
             if a == b:
-                cells.append("—"); continue
+                cells.append("-"); continue
             parts = []
             for k, _, lb in fk:
                 w, t, n = paired(T, a, b, k, lower_better=bool(lb))

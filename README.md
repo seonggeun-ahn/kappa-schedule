@@ -1,4 +1,4 @@
-# Optimization for AI (Fall 2026) — Team 01 course project
+# Optimization for AI (Fall 2026), Team 01 course project
 
 Code, configuration files and stored results for the Team 01 course project. The method, results and
 discussion are in the submitted report (`Team_01_report.pdf`). This README covers setup and how to reproduce

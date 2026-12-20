@@ -21,7 +21,7 @@ for ax, (k, lab) in zip(axes, [("tvd", "final grid TVD (↓)"), ("mode_cover", "
     ax.set_xlabel("fraction of rounds trained with κ = 1, then κ = 0")
     ax.set_ylabel(lab); ax.grid(alpha=0.3)
 axes[0].legend(frameon=False, loc="lower right")
-fig.suptitle(f"25GMM: when to switch the tilt off — n = {len(seeds)} seeds (lines join the same seed), same 2000-call budget", fontsize=14)
+fig.suptitle(f"25GMM: when to switch the tilt off, n = {len(seeds)} seeds (lines join the same seed), same 2000-call budget", fontsize=14)
 fig.tight_layout(rect=(0, 0, 1, 0.93))
 fig.savefig(os.path.join(HERE, "figs", "fig5_switch_time.png"), dpi=200)
 print("seeds", seeds)
