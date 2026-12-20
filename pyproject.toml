@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sampling-surrogate"
+version = "0.2.0"
+description = "Model library for the Team 01 course project (Optimization for AI, Fall 2026)"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.0", "gpytorch>=1.13"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

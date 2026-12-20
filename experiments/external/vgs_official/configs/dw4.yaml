@@ -1,0 +1,40 @@
+sampler:
+  _target_: vgs.models.vgsampler.ValueGradientSampler
+  value:
+    _target_: vgs.models.modules.invariant_wrapper
+    n_particles: 4
+    n_dim: 2
+    net:
+      _target_: vgs.models.modules_temb.FCNet_temb_deeper
+      in_dim: 6 # n_particles * (n_particles - 1) // 2
+      out_dim: 1
+      hidden_dim: 256
+      t_feature_dim: 256
+  n_step: 50
+  sample_shape: [8] # n_particles * n_dim
+  var_schedule: quad
+  var_start: 0.2
+  var_end: 1e-3
+  alpha_method: ve
+  ema: 0.9
+  v_lr: 1e-5
+  D_effective: 6 # (n_particles-1) * n_dim
+  is_particle_exp: True
+  double_value: True
+
+energy_model:
+  _target_: vgs.energy.DW4.MultiDoubleWellPotential
+  data_path: datasets/particle_exp/val_DW4_1000.npy
+
+training:
+  n_iter: 50000
+  batch_size: 512
+  train_batch_size: 2048
+  save_iter: 300
+  log_iter: 50
+  n_eval: 1000
+  TD_lambda: 0
+  noise_scale: 1.2
+  n_update: 3
+
+seed: 0

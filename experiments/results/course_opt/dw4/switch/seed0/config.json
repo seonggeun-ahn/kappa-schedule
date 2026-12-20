@@ -1,0 +1,69 @@
+{
+ "system": "dw4",
+ "n_iter": 1000,
+ "budget": 600,
+ "n_init": 128,
+ "k_query": null,
+ "query_every": 10,
+ "kappa": 1.0,
+ "kappa_schedule": "switch",
+ "kappa0": 1.0,
+ "kappa_switch_frac": 0.5,
+ "kappa_sign": 1.0,
+ "n_grad": 256,
+ "gp_points": 4000,
+ "gp_refit_every": 1000,
+ "margin": 100.0,
+ "eval_every": 100,
+ "n_eval": 2000,
+ "seed": 0,
+ "device": "cuda",
+ "tag": "switch",
+ "out_dir": "results/course_opt/dw4/switch/seed0/raw",
+ "vgs_config": {
+  "sampler": {
+   "_target_": "vgs.models.vgsampler.ValueGradientSampler",
+   "value": {
+    "_target_": "vgs.models.modules.invariant_wrapper",
+    "n_particles": 4,
+    "n_dim": 2,
+    "net": {
+     "_target_": "vgs.models.modules_temb.FCNet_temb_deeper",
+     "in_dim": 6,
+     "out_dim": 1,
+     "hidden_dim": 256,
+     "t_feature_dim": 256
+    }
+   },
+   "n_step": 50,
+   "sample_shape": [
+    8
+   ],
+   "var_schedule": "quad",
+   "var_start": 0.2,
+   "var_end": 0.001,
+   "alpha_method": "ve",
+   "ema": 0.9,
+   "v_lr": 1e-05,
+   "D_effective": 6,
+   "is_particle_exp": true,
+   "double_value": true
+  },
+  "energy_model": {
+   "_target_": "vgs.energy.DW4.MultiDoubleWellPotential",
+   "data_path": null
+  },
+  "training": {
+   "n_iter": 50000,
+   "batch_size": 512,
+   "train_batch_size": 2048,
+   "save_iter": 300,
+   "log_iter": 50,
+   "n_eval": 1000,
+   "TD_lambda": 0,
+   "noise_scale": 1.2,
+   "n_update": 3
+  },
+  "seed": 0
+ }
+}

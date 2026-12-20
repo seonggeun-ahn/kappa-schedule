@@ -1,0 +1,35 @@
+sampler:
+  _target_: vgs.models.vgsampler.ValueGradientSampler
+  value:
+    _target_: vgs.models.modules_temb.FCNet_temb_deeper
+    in_dim: 2
+    out_dim: 1
+    hidden_dim: 256
+    t_feature_dim: 256
+  n_step: 50
+  sample_shape:
+  - 2
+  var_schedule: quad
+  var_start: 0.3
+  var_end: 0.1
+  alpha_method: ve
+  ema: 0.98
+  v_lr: 1e-4
+  double_value: True
+
+energy_model:
+  _target_: vgs.energy.gauss.GMM
+  name: 25_gmm
+
+training:
+  n_iter: 10000
+  batch_size: 512
+  train_batch_size: 2048
+  save_iter: 300
+  log_iter: 50
+  n_eval: 2000
+  TD_lambda: 0.9
+  noise_scale: 1.2
+  n_update: 3
+
+seed: 0

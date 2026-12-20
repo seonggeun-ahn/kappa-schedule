@@ -1,0 +1,10 @@
+# versions used for every run in this repository (Python 3.11, CUDA 12.8)
+torch==2.11.0
+gpytorch==1.15.2
+linear_operator==0.6.1
+numpy==2.4.6
+scipy==1.17.1
+pyyaml==6.0.4
+matplotlib==3.11.2
+scikit-learn==1.9.1
+POT==0.9.7.post1
